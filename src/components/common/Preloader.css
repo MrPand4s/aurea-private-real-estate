@@ -1,0 +1,63 @@
+.aurea-preloader {
+  position: fixed;
+  inset: 0;
+  background-color: var(--color-obsidian);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.4s var(--ease-cinematic), visibility 0.4s;
+  pointer-events: all;
+}
+
+.aurea-preloader.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.preloader-brand {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  letter-spacing: 0.28em;
+  color: var(--color-champagne);
+  font-weight: 300;
+  text-indent: 0.28em;
+}
+
+.preloader-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-champagne), transparent);
+  width: 0;
+  animation: expandLine 0.9s var(--ease-cinematic) forwards;
+}
+
+@keyframes expandLine {
+  0% { width: 0; opacity: 0; }
+  50% { width: 180px; opacity: 1; }
+  100% { width: 220px; opacity: 0.9; }
+}
+
+.preloader-signature {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  color: var(--color-stone);
+  font-weight: 400;
+  text-transform: uppercase;
+  text-indent: 0.35em;
+  opacity: 0;
+  animation: fadeInSig 0.6s var(--ease-cinematic) 0.25s forwards;
+}
+
+@keyframes fadeInSig {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,232 @@
+.aurea-footer {
+  background-color: var(--color-obsidian);
+  border-top: 1px solid rgba(198, 163, 106, 0.14);
+  padding: 5.5rem 0 3rem 0;
+  color: var(--color-ivory);
+  position: relative;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3.5rem;
+}
+
+@media (min-width: 960px) {
+  .footer-top {
+    grid-template-columns: 1.2fr 2fr;
+    gap: 5rem;
+  }
+}
+
+.footer-brand-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.footer-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.footer-title {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  letter-spacing: 0.22em;
+  color: var(--color-champagne);
+  font-weight: 300;
+  text-indent: 0.22em;
+}
+
+.footer-subtitle {
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.32em;
+  color: var(--color-stone);
+  text-transform: uppercase;
+  margin-top: 0.2rem;
+  text-indent: 0.32em;
+}
+
+.footer-concept {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--color-stone-light);
+  max-width: 340px;
+  line-height: 1.5;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.social-icon {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-stone);
+  transition: all var(--transition-fast);
+}
+
+.social-icon:hover {
+  border-color: var(--color-champagne);
+  color: var(--color-champagne);
+  background: rgba(198, 163, 106, 0.08);
+}
+
+/* Links Grid */
+.footer-links-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+@media (min-width: 600px) {
+  .footer-links-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.footer-col-title {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  color: var(--color-champagne);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.footer-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.footer-list a {
+  font-size: 0.85rem;
+  color: var(--color-stone-light);
+  transition: color var(--transition-fast), transform var(--transition-fast);
+  display: inline-block;
+}
+
+.footer-list a:hover {
+  color: var(--color-warm-white);
+  transform: translateX(4px);
+}
+
+.footer-contact-item {
+  font-size: 0.85rem;
+  color: var(--color-stone);
+}
+
+.broker-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-champagne) !important;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 600;
+  border: 1px solid rgba(198, 163, 106, 0.3);
+  padding: 0.45rem 0.85rem;
+  margin-top: 0.4rem;
+  transition: all var(--transition-fast);
+}
+
+.broker-link:hover {
+  background: var(--color-champagne);
+  color: var(--color-obsidian) !important;
+}
+
+.footer-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(198, 163, 106, 0.18), transparent);
+  margin: 3.5rem 0 2rem 0;
+}
+
+.footer-middle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 2rem;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .footer-middle {
+    flex-direction: row;
+    text-align: left;
+  }
+}
+
+.footer-motto {
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  color: var(--color-stone);
+  text-transform: uppercase;
+}
+
+.back-to-top {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--color-champagne);
+  transition: color var(--transition-fast);
+}
+
+.back-to-top:hover {
+  color: var(--color-champagne-light);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 2rem;
+  font-size: 0.75rem;
+  color: var(--color-stone);
+}
+
+@media (min-width: 768px) {
+  .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+}
+
+.legal-disclaimers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-width: 600px;
+}
+
+.disclaimer-text {
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: #726c62;
+}
+
+.copyright {
+  font-size: 0.72rem;
+  color: var(--color-stone);
+  white-space: nowrap;
+}

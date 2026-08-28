@@ -1,0 +1,321 @@
+/* ============================================================
+   AUREA — PRIVATE REAL ESTATE
+   DESIGN SYSTEM & FOUNDATION
+   ============================================================ */
+
+:root {
+  /* Core Luxury Palette */
+  --color-obsidian: #080808;
+  --color-warm-black: #10100f;
+  --color-graphite: #1c1b19;
+  --color-graphite-light: #262522;
+  --color-stone: #9a9388;
+  --color-stone-light: #bcb6ad;
+  --color-ivory: #f1ece3;
+  --color-warm-white: #faf7f1;
+  --color-champagne: #c6a36a;
+  --color-champagne-light: #dfc293;
+  --color-champagne-dark: #8c6e3b;
+  --color-muted-gold: #a88450;
+
+  /* Semantic Variables */
+  --bg-primary: var(--color-obsidian);
+  --bg-surface: var(--color-warm-black);
+  --bg-elevated: var(--color-graphite);
+  --text-primary: var(--color-warm-white);
+  --text-secondary: var(--color-ivory);
+  --text-muted: var(--color-stone);
+  --accent-gold: var(--color-champagne);
+  --border-subtle: rgba(198, 163, 106, 0.16);
+  --border-dark: rgba(255, 255, 255, 0.08);
+
+  /* Typography */
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Transitions */
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 0.25s var(--ease-smooth);
+  --transition-normal: 0.4s var(--ease-cinematic);
+  --transition-slow: 0.8s var(--ease-cinematic);
+
+  /* Layout */
+  --max-width: 1440px;
+  --header-height: 88px;
+}
+
+/* Reset & Box Sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  background-color: var(--color-obsidian);
+  color: var(--color-warm-white);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-obsidian);
+  color: var(--color-warm-white);
+  line-height: 1.6;
+  overflow-x: hidden;
+  selection-background-color: var(--color-champagne);
+  selection-color: var(--color-obsidian);
+}
+
+::selection {
+  background-color: var(--color-champagne);
+  color: var(--color-obsidian);
+}
+
+/* Typography Utility */
+h1, h2, h3, h4, .font-serif {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+
+.italic-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.gold-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--color-champagne);
+}
+
+.label-caps {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  background: none;
+  border: none;
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1.25rem, 5vw, 3.5rem);
+  padding-right: clamp(1.25rem, 5vw, 3.5rem);
+}
+
+/* Fine hairline rules */
+.hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-subtle), transparent);
+  width: 100%;
+  border: none;
+}
+
+.hairline-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-champagne), transparent);
+  width: 100%;
+  border: none;
+}
+
+/* Luxury Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.95rem 2rem;
+  background: transparent;
+  border: 1px solid var(--color-champagne);
+  color: var(--color-warm-white);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-champagne);
+  transform: translateY(100%);
+  transition: transform var(--transition-normal);
+  z-index: 0;
+}
+
+.btn-primary:hover::before {
+  transform: translateY(0);
+}
+
+.btn-primary:hover {
+  color: var(--color-obsidian);
+  box-shadow: 0 10px 30px rgba(198, 163, 106, 0.15);
+}
+
+.btn-primary span, .btn-primary svg {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-solid-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.95rem 2rem;
+  background: var(--color-champagne);
+  border: 1px solid var(--color-champagne);
+  color: var(--color-obsidian);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 600;
+  transition: all var(--transition-normal);
+}
+
+.btn-solid-gold:hover {
+  background: var(--color-champagne-light);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(198, 163, 106, 0.25);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.6rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-champagne);
+  color: var(--color-warm-white);
+  background: rgba(198, 163, 106, 0.05);
+}
+
+.btn-link-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-champagne);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: gap var(--transition-fast), color var(--transition-fast);
+}
+
+.btn-link-gold:hover {
+  gap: 0.85rem;
+  color: var(--color-champagne-light);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGold {
+  0% { box-shadow: 0 0 0 0 rgba(198, 163, 106, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(198, 163, 106, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(198, 163, 106, 0); }
+}
+
+/* Toast notifications */
+.toast-container {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.toast-item {
+  pointer-events: auto;
+  background: rgba(28, 27, 25, 0.95);
+  border: 1px solid var(--color-champagne);
+  color: var(--color-warm-white);
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(12px);
+  animation: fadeIn 0.4s var(--ease-cinematic);
+  max-width: 380px;
+}
+
+.toast-item .toast-icon {
+  color: var(--color-champagne);
+  flex-shrink: 0;
+}
+
+.toast-item .toast-text {
+  font-size: 0.82rem;
+  letter-spacing: 0.05em;
+}
+
+/* Accessibility Focus States */
+:focus-visible {
+  outline: 1px solid var(--color-champagne);
+  outline-offset: 3px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
