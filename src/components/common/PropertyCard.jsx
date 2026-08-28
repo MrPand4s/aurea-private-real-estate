@@ -34,8 +34,15 @@ export default function PropertyCard({ property, showCompareBtn = true }) {
     setImgSrc(PROPERTY_FALLBACK_IMAGE);
   };
 
+  // Safely collect badges: custom badges + fallback flags
+  const customBadges = Array.isArray(property.badges) ? property.badges : [];
+  
+  // Check if status badge is already present
+  const hasReservedBadge = customBadges.some((b) => b.label.toUpperCase() === "RESERVADO");
+  const hasSoldBadge = customBadges.some((b) => b.label.toUpperCase() === "VENDIDO");
+
   return (
-    <article className="aurea-property-card">
+    <article className={`aurea-property-card ${property.status === "SOLD" ? "property-sold" : ""}`}>
       <Link to={`/property/${property.slug}`} className="property-card-link">
         {/* Visual Container */}
         <div className="property-card-media">
@@ -48,19 +55,32 @@ export default function PropertyCard({ property, showCompareBtn = true }) {
           />
           <div className="property-card-overlay"></div>
 
-          {/* Badges */}
+          {/* Badges Overlay */}
           <div className="property-badges">
-            {property.exclusive && (
-              <span className="badge-exclusive">EXCLUSIVE</span>
+            {/* Automatic status badges */}
+            {property.status === "RESERVED" && !hasReservedBadge && (
+              <span className="badge-item badge-gold">RESERVADO</span>
             )}
-            {property.investment && (
-              <span className="badge-investment">INVESTMENT</span>
+            {property.status === "SOLD" && !hasSoldBadge && (
+              <span className="badge-item badge-dark">VENDIDO</span>
             )}
-            {property.status === "RESERVED" && (
-              <span className="badge-reserved">RESERVADO</span>
+
+            {/* Custom Admin Badges */}
+            {customBadges.map((badge) => (
+              <span
+                key={badge.id || badge.label}
+                className={`badge-item badge-${(badge.style || "gold").toLowerCase()}`}
+              >
+                {badge.label}
+              </span>
+            ))}
+
+            {/* Legacy Fallback Badges if no custom badges yet */}
+            {customBadges.length === 0 && property.exclusive && (
+              <span className="badge-item badge-gold">EXCLUSIVE</span>
             )}
-            {property.status === "SOLD" && (
-              <span className="badge-sold">VENDIDO</span>
+            {customBadges.length === 0 && property.investment && (
+              <span className="badge-item badge-dark">INVESTMENT</span>
             )}
           </div>
 
@@ -76,7 +96,7 @@ export default function PropertyCard({ property, showCompareBtn = true }) {
           </button>
         </div>
 
-        {/* Card Content (Directly mimicking reference image) */}
+        {/* Card Content */}
         <div className="property-card-content">
           <div className="card-header-row">
             <div className="card-title-block">
@@ -87,7 +107,9 @@ export default function PropertyCard({ property, showCompareBtn = true }) {
             </div>
             <div className="card-price-block">
               <span className="card-price">
-                {formatCurrency(property.price, property.currency)}
+                {property.showPrice === false
+                  ? "Valor sob consulta"
+                  : formatCurrency(property.price, property.currency)}
               </span>
             </div>
           </div>

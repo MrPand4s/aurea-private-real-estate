@@ -116,10 +116,20 @@ export default function PropertyDetailPage() {
 
           <div className="detail-hero-content">
             <div className="detail-badges-row">
-              {property.exclusive && <span className="badge-exclusive">EXCLUSIVE</span>}
-              {property.investment && <span className="badge-investment">INVESTMENT LENS</span>}
-              {property.status === "RESERVED" && <span className="badge-reserved">RESERVADO</span>}
-              {property.status === "SOLD" && <span className="badge-sold">VENDIDO</span>}
+              {property.status === "RESERVED" && <span className="badge-item badge-gold">RESERVADO</span>}
+              {property.status === "SOLD" && <span className="badge-item badge-dark">VENDIDO</span>}
+              {property.badges && property.badges.length > 0 ? (
+                property.badges.map((b) => (
+                  <span key={b.id || b.label} className={`badge-item badge-${(b.style || "gold").toLowerCase()}`}>
+                    {b.label}
+                  </span>
+                ))
+              ) : (
+                <>
+                  {property.exclusive && <span className="badge-item badge-gold">EXCLUSIVE</span>}
+                  {property.investment && <span className="badge-item badge-dark">INVESTMENT LENS</span>}
+                </>
+              )}
               <span className="ref-code">REF: {property.referenceCode}</span>
             </div>
 
@@ -131,7 +141,9 @@ export default function PropertyDetailPage() {
 
             <div className="detail-price-row">
               <span className="detail-price-value">
-                {formatCurrency(property.price, property.currency)}
+                {property.showPrice === false
+                  ? "Valor sob consulta"
+                  : formatCurrency(property.price, property.currency)}
               </span>
               {property.condominiumFee > 0 && (
                 <span className="detail-condo-fee">

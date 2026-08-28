@@ -15,13 +15,22 @@ import LeadModal from "./components/modals/LeadModal.jsx";
 import LifestyleMatchModal from "./components/modals/LifestyleMatchModal.jsx";
 import ComparisonDrawer from "./components/modals/ComparisonDrawer.jsx";
 
-// Pages
+// Public Pages
 import HomePage from "./pages/Home/HomePage.jsx";
 import PropertyExplorer from "./pages/Properties/PropertyExplorer.jsx";
 import PropertyDetailPage from "./pages/PropertyDetail/PropertyDetailPage.jsx";
 import FavoritesPage from "./pages/Favorites/FavoritesPage.jsx";
 import ComparePage from "./pages/Compare/ComparePage.jsx";
-import AdminPlaceholderPage from "./pages/Admin/AdminPlaceholderPage.jsx";
+
+// Admin Broker OS Pages
+import AdminLayout from "./pages/Admin/AdminLayout.jsx";
+import DashboardOverview from "./pages/Admin/DashboardOverview.jsx";
+import PropertiesManager from "./pages/Admin/PropertiesManager.jsx";
+import PropertyEditor from "./pages/Admin/PropertyEditor.jsx";
+import LeadsManager from "./pages/Admin/LeadsManager.jsx";
+import VisitsManager from "./pages/Admin/VisitsManager.jsx";
+import PipelineManager from "./pages/Admin/PipelineManager.jsx";
+import ClientsManager from "./pages/Admin/ClientsManager.jsx";
 
 function AppLayout() {
   const location = useLocation();
@@ -29,17 +38,30 @@ function AppLayout() {
 
   return (
     <div className="aurea-app">
-      <Preloader />
+      {!isAdmin && <Preloader />}
       {!isAdmin && <Header />}
 
-      <main className="aurea-main-content">
+      <main className={`aurea-main-content ${isAdmin ? "admin-mode" : ""}`}>
         <Routes>
+          {/* Public Routes (Strictly Preserved) */}
           <Route path="/" element={<HomePage />} />
           <Route path="/properties" element={<PropertyExplorer />} />
           <Route path="/property/:slug" element={<PropertyDetailPage />} />
           <Route path="/favorites" element={<FavoritesPage />} />
           <Route path="/compare" element={<ComparePage />} />
-          <Route path="/admin" element={<AdminPlaceholderPage />} />
+
+          {/* Admin Broker OS Routes */}
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<DashboardOverview />} />
+            <Route path="properties" element={<PropertiesManager />} />
+            <Route path="properties/new" element={<PropertyEditor />} />
+            <Route path="properties/:id/edit" element={<PropertyEditor />} />
+            <Route path="leads" element={<LeadsManager />} />
+            <Route path="visits" element={<VisitsManager />} />
+            <Route path="pipeline" element={<PipelineManager />} />
+            <Route path="clients" element={<ClientsManager />} />
+          </Route>
+
           <Route path="*" element={<HomePage />} />
         </Routes>
       </main>

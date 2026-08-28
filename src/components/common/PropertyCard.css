@@ -54,57 +54,51 @@
   pointer-events: none;
 }
 
-/* Badges */
+/* Badges Overlay */
 .property-badges {
   position: absolute;
   top: 1rem;
   left: 1rem;
   display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  max-width: 80%;
   z-index: 2;
 }
 
-.badge-exclusive {
-  background: rgba(8, 8, 8, 0.85);
-  border: 1px solid var(--color-champagne);
-  color: var(--color-champagne);
+.badge-item {
   font-size: 0.55rem;
-  letter-spacing: 0.22em;
-  padding: 0.25rem 0.55rem;
+  letter-spacing: 0.2em;
+  padding: 0.28rem 0.6rem;
   text-transform: uppercase;
   font-weight: 600;
   backdrop-filter: blur(8px);
+  display: inline-block;
+  line-height: 1;
 }
 
-.badge-investment {
-  background: rgba(8, 8, 8, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+.badge-gold {
+  background: rgba(8, 8, 8, 0.88);
+  border: 1px solid var(--color-champagne);
+  color: var(--color-champagne);
+}
+
+.badge-dark {
+  background: rgba(16, 16, 15, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   color: var(--color-warm-white);
-  font-size: 0.55rem;
-  letter-spacing: 0.2em;
-  padding: 0.25rem 0.55rem;
-  text-transform: uppercase;
-  font-weight: 500;
-  backdrop-filter: blur(8px);
 }
 
-.badge-reserved {
-  background: rgba(168, 132, 80, 0.9);
+.badge-light {
+  background: rgba(250, 247, 241, 0.92);
+  border: 1px solid var(--color-warm-white);
   color: var(--color-obsidian);
-  font-size: 0.55rem;
-  letter-spacing: 0.2em;
-  padding: 0.25rem 0.55rem;
-  font-weight: 700;
 }
 
-.badge-sold {
-  background: rgba(28, 27, 25, 0.9);
-  color: var(--color-stone);
-  font-size: 0.55rem;
-  letter-spacing: 0.2em;
-  padding: 0.25rem 0.55rem;
-  font-weight: 700;
+.badge-outline {
+  background: transparent;
+  border: 1px solid var(--color-champagne);
+  color: var(--color-champagne);
 }
 
 /* Star/Fav button */
